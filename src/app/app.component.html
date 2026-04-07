@@ -1,3 +1,26 @@
 <ion-app>
+
   <ion-router-outlet></ion-router-outlet>
+
+  <ion-tabs>
+    <ion-tab-bar slot="bottom">
+
+      <ion-tab-button tab="dashboard" [routerLink]="['/dashboard']">
+        <ion-icon name="home-outline"></ion-icon>
+        <ion-label>Home</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button tab="add" href="/add-transaction">
+        <ion-icon name="add-circle-outline"></ion-icon>
+        <ion-label>Add</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button tab="transactions" [routerLink]="['/transactions']">
+        <ion-icon name="list-outline"></ion-icon>
+        <ion-label>History</ion-label>
+      </ion-tab-button>
+
+    </ion-tab-bar>
+  </ion-tabs>
+
 </ion-app>

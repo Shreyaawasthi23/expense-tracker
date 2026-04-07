@@ -1,0 +1,232 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard" text="Back" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Add Transaction</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="primary" (click)="saveTransaction()" [disabled]="!isValid()">
+        <ion-icon slot="start" name="checkmark-outline"></ion-icon>
+        Save
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="add-transaction">
+
+  <!-- Three Tabs -->
+  <div class="tabs-container">
+    <div class="tab-item" [class.active]="activeTab === 'spend'" (click)="activeTab = 'spend'">
+      <span>Spend</span>
+    </div>
+    <div class="tab-item" [class.active]="activeTab === 'income'" (click)="activeTab = 'income'">
+      <span>Income</span>
+    </div>
+    <div class="tab-item" [class.active]="activeTab === 'transfer'" (click)="activeTab = 'transfer'">
+      <span>Transfer</span>
+    </div>
+  </div>
+
+  <!-- ========== SPEND TAB (Your existing code) ========== -->
+  <div *ngIf="activeTab === 'spend'">
+    <!-- Amount Section -->
+    <div class="amount-section">
+      <div class="amount-label">Enter Spent Amount</div>
+      <div class="amount-value">
+        <span class="currency-symbol">₹</span>
+        <input type="number" [(ngModel)]="spendData.amount" placeholder="0" class="amount-input">
+      </div>
+      <div class="date-time">{{ spendData.date | date: 'MMM d, yyyy' }}, {{ spendData.time }}</div>
+    </div>
+
+    <!-- Paid To -->
+    <div class="form-item" (click)="openPaidToOptions()">
+      <div class="form-label">Paid To</div>
+      <div class="form-value">
+        {{ spendData.paidTo || 'Select' }}
+        <ion-icon name="chevron-forward-outline" class="arrow-icon"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Category -->
+    <div class="form-item" (click)="openCategoryOptions()">
+      <div class="form-label">Category</div>
+      <div class="form-value">
+        {{ spendData.category || 'Select' }}
+        <ion-icon name="chevron-forward-outline" class="arrow-icon"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Payment Method -->
+    <div class="form-item" (click)="openPaymentOptions()">
+      <div class="form-label">Payment</div>
+      <div class="form-value">
+        {{ spendData.payment || 'Select' }}
+        <ion-icon name="chevron-forward-outline" class="arrow-icon"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="note-section">
+      <div class="form-label">Notes</div>
+      <ion-textarea rows="2" [(ngModel)]="spendData.notes" placeholder="Add a note (optional)"
+        class="note-input"></ion-textarea>
+    </div>
+
+    <!-- Attach Receipt -->
+    <div class="photo-section" (click)="attachPhoto()">
+      <div class="photo-icon">📎</div>
+      <div class="photo-label">Attach Receipt/Bill</div>
+      <div class="photo-hint" *ngIf="!photoPreview">Add receipt</div>
+    </div>
+
+    <!-- Photo Preview -->
+    <div class="photo-preview" *ngIf="photoPreview">
+      <img [src]="photoPreview" alt="Receipt preview">
+      <div class="remove-photo" (click)="removePhoto(); $event.stopPropagation()">
+        <ion-icon name="close-circle"></ion-icon>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== INCOME TAB ========== -->
+  <div *ngIf="activeTab === 'income'">
+    <!-- Amount Section -->
+    <div class="amount-section">
+      <div class="amount-label">Enter Earned Amount</div>
+      <div class="amount-value">
+        <span class="currency-symbol">₹</span>
+        <input type="number" [(ngModel)]="incomeData.amount" placeholder="50000" class="amount-input">
+      </div>
+      <div class="date-time">{{ incomeData.date | date: 'MMM d, yyyy' }}, {{ incomeData.time }}</div>
+    </div>
+
+    <!-- Received From -->
+    <div class="form-item" (click)="openReceivedFromOptions()">
+      <div class="form-label">Received From</div>
+      <div class="form-value">
+        {{ incomeData.receivedFrom || 'Select' }}
+        <ion-icon name="chevron-forward-outline" class="arrow-icon"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Category -->
+    <div class="form-item" (click)="openIncomeCategoryOptions()">
+      <div class="form-label">Category</div>
+      <div class="form-value">
+        {{ incomeData.category || 'Select' }}
+        <ion-icon name="chevron-forward-outline" class="arrow-icon"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Payment Method -->
+    <div class="form-item" (click)="openPaymentOptions()">
+      <div class="form-label">Payment</div>
+      <div class="form-value">
+        {{ incomeData.payment || 'Select' }}
+        <ion-icon name="chevron-forward-outline" class="arrow-icon"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="note-section">
+      <div class="form-label">Notes</div>
+      <ion-textarea rows="2" [(ngModel)]="incomeData.notes" placeholder="Add a note (optional)"
+        class="note-input"></ion-textarea>
+    </div>
+
+    <!-- Attach Receipt -->
+    <div class="photo-section" (click)="attachPhoto()">
+      <div class="photo-icon">📎</div>
+      <div class="photo-label">Attach Receipt/Bill</div>
+      <div class="photo-hint" *ngIf="!photoPreview">Add receipt</div>
+    </div>
+
+    <div class="photo-preview" *ngIf="photoPreview">
+      <img [src]="photoPreview" alt="Receipt preview">
+      <div class="remove-photo" (click)="removePhoto(); $event.stopPropagation()">
+        <ion-icon name="close-circle"></ion-icon>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TRANSFER TAB ========== -->
+  <div *ngIf="activeTab === 'transfer'">
+    <!-- Amount Section -->
+    <div class="amount-section">
+      <div class="amount-label">Enter Transferred Amount</div>
+      <div class="amount-value">
+        <span class="currency-symbol">₹</span>
+        <input type="number" [(ngModel)]="transferData.amount" placeholder="4000" class="amount-input">
+      </div>
+      <div class="date-time">{{ transferData.date | date: 'MMM d, yyyy' }}, {{ transferData.time }}</div>
+    </div>
+
+    <!-- To Account -->
+    <div class="form-item" (click)="openToAccountOptions()">
+      <div class="form-label">To Account</div>
+      <div class="form-value">
+        {{ transferData.toAccount || 'Select' }}
+        <ion-icon name="chevron-forward-outline" class="arrow-icon"></ion-icon>
+      </div>
+    </div>
+
+    <!-- From Account -->
+    <div class="form-item" (click)="openFromAccountOptions()">
+      <div class="form-label">From Account</div>
+      <div class="form-value">
+        {{ transferData.fromAccount || 'Select' }}
+        <ion-icon name="chevron-forward-outline" class="arrow-icon"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="note-section">
+      <div class="form-label">Notes</div>
+      <ion-textarea rows="2" [(ngModel)]="transferData.notes" placeholder="Add a note (optional)"
+        class="note-input"></ion-textarea>
+    </div>
+
+    <!-- Attach Receipt -->
+    <div class="photo-section" (click)="attachPhoto()">
+      <div class="photo-icon">📎</div>
+      <div class="photo-label">Attach Receipt/Bill</div>
+      <div class="photo-hint" *ngIf="!photoPreview">Add receipt</div>
+    </div>
+
+    <div class="photo-preview" *ngIf="photoPreview">
+      <img [src]="photoPreview" alt="Receipt preview">
+      <div class="remove-photo" (click)="removePhoto(); $event.stopPropagation()">
+        <ion-icon name="close-circle"></ion-icon>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save & Add / Save Buttons at Bottom -->
+  <div class="save-buttons-container">
+    <ion-button (click)="saveAndAddAnother()" [disabled]="!isValid()" class="save-add-button" fill="outline">
+      Save & Add
+    </ion-button>
+    <ion-button (click)="saveTransaction()" [disabled]="!isValid()" class="save-button">
+      Save
+    </ion-button>
+  </div>
+
+</ion-content>
+
+<!-- Action Sheets for Dropdowns -->
+<ion-action-sheet [isOpen]="showPaidToSheet" header="Paid To" [buttons]="paidToButtons"
+  (didDismiss)="showPaidToSheet = false"></ion-action-sheet>
+<ion-action-sheet [isOpen]="showCategorySheet" header="Category" [buttons]="categoryButtons"
+  (didDismiss)="showCategorySheet = false"></ion-action-sheet>
+<ion-action-sheet [isOpen]="showPaymentSheet" header="Payment Method" [buttons]="paymentButtons"
+  (didDismiss)="showPaymentSheet = false"></ion-action-sheet>
+<ion-action-sheet [isOpen]="showReceivedFromSheet" header="Received From" [buttons]="receivedFromButtons"
+  (didDismiss)="showReceivedFromSheet = false"></ion-action-sheet>
+<ion-action-sheet [isOpen]="showIncomeCategorySheet" header="Category" [buttons]="incomeCategoryButtons"
+  (didDismiss)="showIncomeCategorySheet = false"></ion-action-sheet>
+<ion-action-sheet [isOpen]="showToAccountSheet" header="To Account" [buttons]="accountButtons"
+  (didDismiss)="showToAccountSheet = false"></ion-action-sheet>
+<ion-action-sheet [isOpen]="showFromAccountSheet" header="From Account" [buttons]="accountButtons"
+  (didDismiss)="showFromAccountSheet = false"></ion-action-sheet>

@@ -1,0 +1,252 @@
+.add-transaction {
+    --background: #0f172a;
+    background: #0f172a;
+}
+
+ion-header {
+    ion-toolbar {
+        --background: #0f172a;
+        --border-width: 0;
+        --color: white;
+    }
+
+    ion-title {
+        --color: white;
+        font-weight: 600;
+    }
+
+    ion-back-button {
+        --color: white;
+    }
+
+    ion-button {
+        --color: #6366f1;
+        font-weight: 600;
+    }
+}
+
+/* Three Tabs */
+.tabs-container {
+    display: flex;
+    background: #1e293b;
+    margin: 16px 16px 0 16px;
+    border-radius: 40px;
+    padding: 4px;
+}
+
+.tab-item {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    border-radius: 36px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 600;
+    color: #94a3b8;
+
+    span {
+        font-size: 15px;
+    }
+}
+
+.tab-item.active {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+}
+
+/* Amount Section */
+.amount-section {
+    background: #1e293b;
+    margin: 20px 16px;
+    padding: 24px 20px;
+    border-radius: 24px;
+    text-align: center;
+}
+
+.amount-label {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.amount-value {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px;
+}
+
+.currency-symbol {
+    color: #facc15;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.amount-input {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 42px;
+    font-weight: 700;
+    text-align: center;
+    width: 200px;
+    padding: 0;
+    outline: none;
+
+    &::placeholder {
+        color: #475569;
+    }
+}
+
+.date-time {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* Form Items */
+.form-item {
+    background: #1e293b;
+    margin: 0 16px 12px 16px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:active {
+        background: #2d3a4e;
+    }
+}
+
+.form-label {
+    color: #94a3b8;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.form-value {
+    color: white;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.arrow-icon {
+    color: #6366f1;
+    font-size: 18px;
+}
+
+/* Note Section */
+.note-section {
+    background: #1e293b;
+    margin: 0 16px 20px 16px;
+    padding: 16px 20px;
+    border-radius: 16px;
+}
+
+.note-input {
+    --color: white;
+    --placeholder-color: #475569;
+    --placeholder-opacity: 1;
+    margin-top: 8px;
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    font-size: 14px;
+}
+
+/* Photo Section */
+.photo-section {
+    background: #1e293b;
+    margin: 0 16px 24px 16px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    border: 1px dashed #334155;
+    transition: all 0.2s;
+
+    &:active {
+        background: #2d3a4e;
+    }
+}
+
+.photo-icon {
+    font-size: 22px;
+}
+
+.photo-label {
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.photo-hint {
+    color: #475569;
+    font-size: 12px;
+    margin-left: auto;
+}
+
+/* Photo Preview */
+.photo-preview {
+    position: relative;
+    margin: -8px 16px 24px 16px;
+    border-radius: 16px;
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 16px;
+    }
+
+    .remove-photo {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+
+        ion-icon {
+            font-size: 28px;
+            color: #ef4444;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+    }
+}
+
+/* Save Buttons Container */
+.save-buttons-container {
+    display: flex;
+    gap: 12px;
+    padding: 20px 16px 32px 16px;
+}
+
+.save-add-button {
+    flex: 1;
+    --border-color: #6366f1;
+    --color: #6366f1;
+    --border-radius: 14px;
+    height: 50px;
+    font-weight: 600;
+    text-transform: none;
+}
+
+.save-button {
+    flex: 1;
+    --background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    --background-activated: #4f46e5;
+    --border-radius: 14px;
+    --box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    height: 50px;
+    font-weight: 600;
+    text-transform: none;
+}

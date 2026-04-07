@@ -1,0 +1,139 @@
+<ion-content class="dashboard">
+  <!-- Header -->
+  <div class="header">
+    <h2>Janice Chandler</h2>
+    <p>Welcome back 👋</p>
+  </div>
+
+  <!-- Pending Tasks Cards Row -->
+  <div class="pending-tasks">
+    <div class="task-card">
+      <div class="task-value">5</div>
+      <div class="task-label">Pending Approvals</div>
+    </div>
+    <div class="task-card">
+      <div class="task-value">1</div>
+      <div class="task-label">New Trips Registered</div>
+    </div>
+    <div class="task-card">
+      <div class="task-value">4</div>
+      <div class="task-label">Unreported Expenses</div>
+    </div>
+    <div class="task-card">
+      <div class="task-value">0</div>
+      <div class="task-label">Upcoming Expenses</div>
+    </div>
+    <div class="task-card">
+      <div class="task-value">€0.00</div>
+      <div class="task-label">Unreported Advances</div>
+    </div>
+  </div>
+
+  <!-- Recent Expenses Section -->
+  <div class="section-header">
+    <h3>Recent Expenses</h3>
+    <span class="view-all">View All</span>
+  </div>
+
+  <div class="recent-expenses">
+    <div class="expense-item">
+      <div class="expense-icon shopping">📎</div>
+      <div class="expense-details">
+        <p class="expense-subject">Office Supplies</p>
+        <p class="expense-employee">John Smith • Sarah Jade</p>
+      </div>
+      <div class="expense-amount">€150.00</div>
+    </div>
+    <div class="expense-item">
+      <div class="expense-icon travel">✈️</div>
+      <div class="expense-details">
+        <p class="expense-subject">Travel Expenses</p>
+        <p class="expense-employee">Mike Brown</p>
+      </div>
+      <div class="expense-amount">€450.25</div>
+    </div>
+    <div class="expense-item">
+      <div class="expense-icon dining">🍽️</div>
+      <div class="expense-details">
+        <p class="expense-subject">Client Dinner</p>
+        <p class="expense-employee">Jennifer Lee</p>
+      </div>
+      <div class="expense-amount">€120.00</div>
+    </div>
+    <div class="expense-item">
+      <div class="expense-icon hotel">🏨</div>
+      <div class="expense-details">
+        <p class="expense-subject">Hotel</p>
+        <p class="expense-employee">David Wilson</p>
+      </div>
+      <div class="expense-amount">€275.75</div>
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="nav-tabs">
+    <div class="nav-tab active">Home</div>
+    <div class="nav-tab">Trips</div>
+    <div class="nav-tab">Approvals</div>
+    <div class="nav-tab">Settings</div>
+    <div class="nav-tab">Support</div>
+  </div>
+
+  <!-- Quick Access Section -->
+  <div class="quick-access-section">
+    <div class="section-header">
+      <h3>Quick Access</h3>
+    </div>
+    <div class="quick-access-grid">
+      <div class="quick-access-item">
+        <div class="quick-icon">➕</div>
+        <span>New Expense</span>
+      </div>
+      <div class="quick-access-item">
+        <div class="quick-icon">📎</div>
+        <span>Add receipt</span>
+      </div>
+      <div class="quick-access-item">
+        <div class="quick-icon">📄</div>
+        <span>Create report</span>
+      </div>
+      <div class="quick-access-item">
+        <div class="quick-icon">✈️</div>
+        <span>New Income</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Monthly Report Section -->
+  <div class="monthly-report">
+    <div class="section-header">
+      <h3>Monthly Report</h3>
+      <span class="view-all">Team Spending Trend</span>
+    </div>
+    <div class="trend-chart-container">
+      <canvas id="trendChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Day-to-Day Expenses Categories -->
+  <div class="expense-categories">
+    <div class="section-header">
+      <h3>Day-to-Day Expenses</h3>
+    </div>
+    <div class="category-list">
+      <div class="category-item">🏨 Accommodation</div>
+      <div class="category-item">📊 Commiss</div>
+      <div class="category-item">🛠️ Services</div>
+      <div class="category-item">🍔 Food</div>
+      <div class="category-item">⛽ Fuel</div>
+    </div>
+  </div>
+
+</ion-content>
+
+<!-- Floating Button -->
+<ion-fab vertical="bottom" horizontal="end" slot="fixed">
+  <ion-fab-button href="/add-transaction">
+    +
+  </ion-fab-button>
+</ion-fab>
